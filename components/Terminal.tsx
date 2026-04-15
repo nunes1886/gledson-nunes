@@ -16,14 +16,21 @@ export default function Terminal() {
   }, []);
 
   return (
-    <div className="w-full max-w-2xl mx-auto mt-20 bg-[#0a0a0a] border border-gray-800 rounded-lg overflow-hidden shadow-2xl shadow-cyan-500/10">
-      <div className="flex gap-2 px-4 py-2 bg-[#1a1a1a] border-b border-gray-800">
-        <div className="w-3 h-3 rounded-full bg-red-500/50" />
-        <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-        <div className="w-3 h-3 rounded-full bg-green-500/50" />
+    /* Ajustado w-[92%] para o terminal não encostar nas bordas do celular e mt-12 no mobile */
+    <div className="w-[92%] max-w-2xl mx-auto mt-12 md:mt-20 bg-[#0a0a0a] border border-gray-800 rounded-lg overflow-hidden shadow-2xl shadow-cyan-500/10">
+      
+      {/* Barra superior com botões menores no mobile */}
+      <div className="flex gap-1.5 px-4 py-3 bg-[#1a1a1a] border-b border-gray-800">
+        <div className="w-2.5 h-2.5 rounded-full bg-red-500/50" />
+        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50" />
+        <div className="w-2.5 h-2.5 rounded-full bg-green-500/50" />
       </div>
-      <div className="p-6 font-mono text-sm md:text-base text-cyan-500/80 leading-relaxed">
-        <pre className="whitespace-pre-wrap">{text}</pre>
+
+      {/* Padding reduzido no mobile (p-4) e fonte ajustada (text-[12px]) */}
+      <div className="p-4 md:p-6 font-mono text-[12px] sm:text-sm md:text-base text-cyan-500/80 leading-relaxed">
+        <pre className="whitespace-pre-wrap .break-words">
+          {text}
+        </pre>
       </div>
     </div>
   );
