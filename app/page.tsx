@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"; // 1. Adicionado para controlar o Modal
+import { useState } from "react";
 import ProjectCard from "@/components/ProjectCard";
 import Terminal from "@/components/Terminal";
 import AudioPulse from "@/components/AudioPulse";
@@ -9,24 +9,22 @@ import { Icons } from "@/components/Icons";
 import ProjectModal from "@/components/ProjectModal";
 
 export default function Home() {
-  // 2. Estado para o projeto selecionado
   const [selectedProject, setSelectedProject] = useState<any>(null);
 
-  // 3. Dados dos projetos com o Storytelling técnico que criamos
   const projectsData = [
     {
       title: "PrintFlow",
       description: "Sistema Kanban para gestão de produção gráfica offline. Focado em fluxo operacional.",
       tech: ["Python", "Flask", "SQLAlchemy", "n8n"],
-      details: "Sistema de gestão industrial que digitaliza o fluxo de trabalho gráfico. Desenvolvi uma arquitetura em Flask com controle de acesso por setor e gestão de estoque automatizada. O sistema utiliza Webhooks com n8n para disparar notificações de status em tempo real, eliminando falhas de comunicação entre produção e atendimento.",
-      githubUrl: "https://github.com/nunes1886/printflow", // Ajuste para o link real se preferir
-      image: "/projects/printflow.png" // Lembre de colocar o print nessa pasta em /public
+      details: "Sistema de gestão industrial que digitaliza o fluxo de trabalho gráfico. \n\nDesenvolvi uma arquitetura em Flask com controle de acesso granular por setor e gestão de estoque automatizada. O diferencial técnico é a integração via Webhooks com n8n, que dispara notificações de status em tempo real, eliminando gargalos de comunicação entre os setores de produção e atendimento.",
+      githubUrl: "https://github.com/nunes1886/printflow",
+      image: "/projects/printflow.png" 
     },
     {
       title: "Ao Cubo Agência",
       description: "Agentes de IA integrados ao WhatsApp via n8n para automação de leads e vendas.",
       tech: ["n8n", "AI Agents", "React", "Context API"],
-      details: "Plataforma de automação que utiliza agentes de IA para qualificação de leads 24/7. No frontend, utilizei React com Context API para gerenciar módulos de CRM e Financeiro. A inteligência é orquestrada via n8n, permitindo que a IA execute tarefas complexas como agendamentos e emissão de recibos automaticamente.",
+      details: "Plataforma de automação que utiliza agentes de IA para qualificação de leads 24/7. \n\nNo frontend, utilizei React com Context API para gerenciar módulos complexos de CRM e Financeiro. A inteligência é orquestrada via n8n, permitindo que a IA execute tarefas como agendamentos e emissão de recibos automaticamente através da integração com a API do WhatsApp.",
       githubUrl: "https://github.com/nunes1886/aocubo",
       image: "/projects/aocubo.png"
     },
@@ -34,7 +32,7 @@ export default function Home() {
       title: "Vet-ERP",
       description: "Sistema completo para clínicas veterinárias com prontuário e agenda inteligente.",
       tech: ["React", "Supabase", "TypeScript", "Tailwind"],
-      details: "Ecossistema Full-Stack para gestão clínica. Implementei prontuários médicos complexos e uma agenda inteligente usando Supabase para persistência de dados em tempo real. O foco foi a integridade dos dados clínicos e uma UX fluida para que o veterinário tenha agilidade no atendimento.",
+      details: "Ecossistema Full-Stack voltado para o setor veterinário. \n\nImplementei prontuários médicos dinâmicos e uma agenda inteligente sincronizada em tempo real usando Supabase. O foco principal foi a integridade dos dados clínicos e a criação de uma UX fluida, garantindo que o veterinário tenha todas as informações críticas do paciente em poucos cliques.",
       githubUrl: "https://github.com/nunes1886/vet-erp",
       image: "/projects/veterp.png"
     }
@@ -43,13 +41,27 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-mesh flex flex-col items-center p-4 sm:p-8 py-12 md:py-20">
       
-      {/* Hero Section */}
+      {/* Hero Section com Logo */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="text-center w-full"
+        className="text-center w-full flex flex-col items-center"
       >
+        {/* Sua Nova Logo */}
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.2 }}
+          className="mb-8"
+        >
+          <img 
+            src="/icon.webp" 
+            alt="Logo Gledson Nunes" 
+            className="w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-cyan-500/20 shadow-[0_0_40px_rgba(6,182,212,0.15)]"
+          />
+        </motion.div>
+
         <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-[10px] sm:text-xs font-mono uppercase tracking-widest">
           <span className="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
           Especialista em Automação & IA
@@ -79,12 +91,10 @@ export default function Home() {
         </div>
       </motion.div>
 
-      {/* Terminal */}
       <div className="w-full flex justify-center">
         <Terminal />
       </div>
 
-      {/* Projetos com gatilho para o Modal */}
       <div className="mt-24 md:mt-32 w-full max-w-6xl px-4">
         <h2 className="text-xl md:text-2xl font-mono text-gray-500 mb-10 flex items-center gap-4">
           <span className="h-px w-8 md:w-12 bg-gray-800"></span>
@@ -93,11 +103,7 @@ export default function Home() {
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {projectsData.map((project) => (
-            <div 
-              key={project.title} 
-              onClick={() => setSelectedProject(project)} 
-              className="cursor-pointer"
-            >
+            <div key={project.title} onClick={() => setSelectedProject(project)} className="cursor-pointer group">
               <ProjectCard 
                 title={project.title} 
                 description={project.description}
@@ -108,12 +114,12 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Seção Música */}
+      {/* Música */}
       <div className="mt-24 md:mt-32 w-full max-w-6xl px-4">
         <div className="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-12">
           <div className="flex-1 text-center md:text-left">
             <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Lógica em Ritmo</h2>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed">
+            <p className="text-gray-400 text-base md:text-lg leading-relaxed text-pretty">
               Percussionista da orquestra ORSA. Entendo o código como uma partitura: cada função deve entrar no tempo certo para a solução ser harmônica.
             </p>
           </div>
@@ -126,7 +132,6 @@ export default function Home() {
 
       <TechFooter />
 
-      {/* 4. O Modal propriamente dito */}
       <ProjectModal 
         isOpen={!!selectedProject} 
         onClose={() => setSelectedProject(null)} 
